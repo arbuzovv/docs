@@ -1,30 +1,50 @@
 ---
-title: "How It Works"
-description: "The user journey from idea to live trading"
+title: "Run your first backtest"
+sidebarTitle: "Web quickstart"
+description: "Turn an AAPL trading rule into a strategy, run it on daily bars, and verify the first simulated trade."
 ---
 
-Working with Ziplime follows a simple, repeatable sequence.
+Use the web app for this walkthrough. You need a [Limex sign-in](/guide/getting-started/registration). You can leave your brokerage account disconnected.
 
 <Steps>
-  <Step title="Sign in">
-    Authentication uses **Global Auth**. Once you're signed in to Limex, you stay signed in — no need to log in again.
+  <Step title="Create a strategy">
+    Open [Backtesting](https://ziplime.limex.com/strategies/backtest), select **Create strategy**, and open **AI-chat**. Give the strategy a name you can find again, such as `AAPL · 20-day average`.
   </Step>
-  <Step title="Describe your idea">
-    Formulate a trading strategy in plain language. You can optionally choose which AI model you want to work with.
+  <Step title="Paste the rule into chat">
+    ```text AAPL prompt
+    Use daily bars for AAPL. Wait for 20 previous closes.
+    At each close, calculate the average of those 20 closes.
+    Exclude today from the average.
+    If today's close is higher, target 25% of the portfolio in AAPL.
+    Otherwise, target 0%. Keep the rest in cash. Do not short.
+    Show the close, average, and target weight for each decision.
+    ```
+
+    Review the generated code. The target is the **total** share of the portfolio you want in AAPL. Buying another 25% every day would produce a different strategy.
   </Step>
-  <Step title="Strategy generation">
-    The built-in AI writes the strategy code, fixes errors when they occur, and optimizes the result.
+  <Step title="Set up the backtest">
+    In **Backtest**, choose daily bars (**d1**) and a full year (**1 y**). Note the start and end dates, starting cash, benchmark, and trading costs so you can reproduce the run. This example uses the **S&P 500** as a reference.
   </Step>
-  <Step title="Backtesting">
-    The code runs in the cloud against the platform's internal historical data — this is called a backtest.
-  </Step>
-  <Step title="Results">
-    Outcomes are presented as charts, tables, and reports with detailed performance metrics.
-  </Step>
-  <Step title="History and comparison">
-    Every backtest run is saved. You can return to an earlier result and compare it with the current one.
-  </Step>
-  <Step title="Go live">
-    Launch a finished strategy on a real account — connecting your broker takes a single click. See [Real Trading](/guide/platform/real-trading) for details.
+  <Step title="Run and inspect">
+    Select **Run**. Open **Orders** and find the first buy. Match the ticker and quantity with **Trades**, then check the shares in **Portfolio**. The execution price can differ from the price that triggered the signal.
   </Step>
 </Steps>
+
+## Check the calculation
+
+On the [sample chart](/), select **20D** and day **67**. The close is **227.00 USD** and the previous 20 closes average **210.45 USD**. The target is **25%**. Move the cursor or use the arrow keys to find a day when the close is below the average.
+
+These are synthetic prices. With market data, the numbers will differ. Use the same comparison to verify any one decision.
+
+## Change one thing
+
+Save the first run. Ask the agent to change only the lookback from 20 sessions to 50. Keep dates, costs, capital, and the benchmark fixed. Compare the first trade date, trade count, and largest drawdown.
+
+<CardGroup cols={2}>
+  <Card title="Read the report" icon="chart-line" href="/guide/getting-started/results">
+    Trace a signal through the order, fill, and portfolio tables.
+  </Card>
+  <Card title="Try the Python version" icon="code" href="/language/strategy-language/first-strategy">
+    Run the same rule with the local engine and inspect the recorded values.
+  </Card>
+</CardGroup>

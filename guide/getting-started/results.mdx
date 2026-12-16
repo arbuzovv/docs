@@ -1,0 +1,47 @@
+---
+title: "Read a backtest report"
+description: "Follow one decision through Orders, Trades, and Portfolio before comparing two runs."
+---
+
+Open a saved run in [Backtesting](https://ziplime.limex.com/strategies/backtest). Keep the strategy version and date range in view. The [quickstart](/guide/getting-started/how-it-works) uses AAPL and daily bars.
+
+## Follow a single trade
+
+| View | Question to answer |
+| --- | --- |
+| **Total** | What dates, initial capital, and benchmark does this run cover? |
+| **Orders** | When did the strategy request a position change? What quantity did it request? |
+| **Trades** | How many shares actually filled, at what time and price? Was the order split across fills? |
+| **Portfolio** | Does the change in cash and shares match those fills and their costs? |
+| **Reports** | How did the strategy behave over the whole period? Where was the largest decline? |
+
+### Worked example
+
+Suppose the strategy starts with 10,000 USD in cash and zero shares. A price above the moving average sets a **25%** target, or **2,500 USD** at decision time.
+
+If an order for 10 shares fills at 242 USD per share and the commission is 1 USD, the portfolio should show **10 shares** and **7,579 USD in cash**. The target and the actual weight can differ because of whole shares, costs, and price changes between the decision and the fill.
+
+<Tip>
+  A signal can leave the position unchanged. If an order is still open, check its remaining quantity before counting the next signal as a missing trade.
+</Tip>
+
+## Compare two runs
+
+Write down what changed. For a 20-day versus a 50-day moving average, use the same ticker, dates, price data, starting capital, benchmark, and cost assumptions. Check that both runs have enough history before the first comparison date.
+
+| Measure | How to interpret it |
+| --- | --- |
+| Total return | Change in portfolio value over the period. Compare against a benchmark over the same dates. |
+| Maximum drawdown | Largest decline from an earlier portfolio peak. A fall from 10,000 to 8,500 is a 15% drawdown. |
+| Trade count and costs | More trades can mean more commissions and slippage. Check the cost assumptions in each run. |
+| Exposure | Time and capital invested. A 25% target leaves most capital in cash, which affects comparisons with a fully invested benchmark. |
+
+Repeat the comparison on a period you did not use to choose the rule. A strong result over one date range can depend on a few trades.
+
+## Investigate unexpected results
+
+- **No orders** — check the ticker and available history, then verify whether the signal ever changed.
+- **Orders without fills** — check the session, order conditions, volume, and the next available bar.
+- **Different local results** — compare the [data source](/language/writing-strategies/timeframes-and-history), [fill timing](/language/strategy-language/orders#fill-timing), and [costs](/language/writing-strategies/costs-and-commissions).
+
+For Python diagnostics, see [Troubleshoot a backtest](/language/writing-strategies/troubleshooting).

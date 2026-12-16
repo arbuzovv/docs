@@ -1,0 +1,174 @@
+/* Shared palette and typography */
+:root {
+  --zl-bg: #fff;
+  --zl-surface: #fff;
+  --zl-soft: #f5f6fa;
+  --zl-edge: #dcdde5;
+  --zl-grid: #e2e4eb;
+  --zl-text: #171622;
+  --zl-muted: #535365;
+  --zl-lime: #acf456;
+  --zl-accent: #477508;
+  --zl-cyan: #007e92;
+  --zl-pink: #ae2d85;
+  --zl-orange: #b55104;
+  --zl-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+.dark {
+  --zl-bg: #0b0a10;
+  --zl-surface: #0e0d14;
+  --zl-soft: #15141d;
+  --zl-edge: #2a2934;
+  --zl-grid: #2c2b35;
+  --zl-text: #f1f0ff;
+  --zl-muted: #a5a4b7;
+  --zl-accent: var(--zl-lime);
+  --zl-cyan: #44d6eb;
+  --zl-pink: #fd69dc;
+  --zl-orange: #ffa052;
+}
+
+/* Keep the built-in search, theme picker, and mobile navigation. */
+#navbar #navbar-transition {
+  background: var(--zl-bg);
+  border-color: var(--zl-edge);
+}
+
+#navbar #navbar-transition + div { max-width: none; }
+/* Keep the original lime mark and darken only the lettering on white. */
+html:not(.dark) a:has(> .nav-logo) {
+  display: inline-flex;
+  background: url("/favicon.svg") left top / auto 98.4% no-repeat;
+}
+html:not(.dark) .nav-logo { clip-path: inset(0 0 0 16%); filter: brightness(.09); }
+#navbar .navbar-link a, #navbar #theme-preference-menu-trigger { color: var(--zl-muted); }
+#navbar .navbar-link a:is([href="/"], :hover, :focus-visible) { color: var(--zl-text); }
+
+#navbar #search-bar-entry {
+  background: var(--zl-soft);
+  color: var(--zl-muted);
+  border: 1px solid var(--zl-edge);
+  box-shadow: none;
+  border-radius: 4px;
+}
+
+#navbar #search-bar-entry:hover { border-color: var(--zl-accent); }
+
+@media (min-width: 64rem) {
+  #navbar div:has(> div > div > #search-bar-entry) { padding-inline: 28px; }
+  #navbar div:has(> div > #search-bar-entry) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+  #navbar div:has(> #search-bar-entry) {
+    position: absolute;
+    right: 144px;
+    width: clamp(170px, 16vw, 258px);
+  }
+  /* The landing page has its own visible topic finder. */
+  #navbar.is-custom div:has(> #search-bar-entry) { width: 40px; right: 132px; }
+  #navbar.is-custom #search-bar-entry {
+    background: transparent;
+    border: 0;
+    justify-content: center;
+    padding: 0;
+  }
+  #navbar.is-custom #search-bar-entry svg { width: 18px; height: 18px; }
+  #navbar.is-custom #search-bar-entry > span,
+  #navbar.is-custom #search-bar-entry > div > div {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  #navbar div:has(> nav) { position: static; margin: 0; grid-column: 2; }
+  #navbar nav ul { gap: 28px; }
+  #navbar .navbar-link svg { background-color: currentColor; }
+  #navbar .navbar-link { margin: 0; }
+  #navbar .navbar-link a:hover { color: var(--zl-accent); }
+  #navbar .navbar-link a { min-height: 40px; }
+  #navbar .navbar-link a[href="/"] { position: relative; }
+  #navbar .navbar-link a[href="/"]::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -12px;
+    height: 2px;
+    background: var(--zl-accent);
+  }
+  #navbar .navbar-link:has(svg), #navbar div:has(> #theme-preference-menu-trigger) {
+    position: absolute;
+    top: calc(50% - 20px);
+    right: 0;
+    margin: 0;
+  }
+  #navbar .navbar-link:has([href^="https://github.com"]) { right: 88px; }
+  #navbar .navbar-link:has([href^="mailto:"]) { right: 44px; }
+  #navbar :is(.navbar-link a:has(svg), #theme-preference-menu-trigger) {
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+  }
+  #navbar :is(.navbar-link, #theme-preference-menu-trigger) svg { width: 18px; height: 18px; }
+  #navbar .navbar-link a:has(svg) span {
+    position: absolute;
+    top: 100%;
+    pointer-events: none;
+    padding: 4px 9px;
+    font-size: 12px;
+    background: var(--zl-text);
+    color: var(--zl-bg);
+    opacity: 0;
+  }
+  #navbar .navbar-link a:has(svg):is(:hover, :focus-visible) span { opacity: 1; }
+}
+
+@media (width < 25rem) {
+  .nav-logo { height: 23px; }
+}
+
+/* Article pages */
+#header .page-title { color: var(--zl-text); font-weight: 760; letter-spacing: -.04em; }
+#sidebar .sidebar-group-header, #header .eyebrow {
+  font-family: var(--zl-mono);
+  font-size: 12px;
+  font-weight: 550;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+}
+#sidebar a, #content :is(.card, .callout, .code-block) { border-radius: 4px; }
+.dark #content.prose { color: #bebdcc; }
+.dark #content.prose :is(h2, h3, strong) { color: var(--zl-text); }
+#content.prose :not(pre) > code { color: var(--zl-cyan); }
+#content [data-component-part="step-indicator"] {
+  border: 1px solid var(--zl-accent);
+  border-radius: 2px;
+  background: var(--zl-soft);
+  color: var(--zl-accent);
+  font-family: var(--zl-mono);
+}
+#content [data-component-part="step-title"] { color: var(--zl-text); font-size: 18px; }
+/* Soft-wrap prompts and setup commands without changing the copied source. */
+#content :is(pre, code)[language="text"],
+#content :is(.accordion, .code-group) :is(pre, code):is([language="shellscript"], [language="json"]) {
+  width: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Setup blocks put the copy button in the header, outside the command. */
+#content :is(.accordion, .code-group) code:is([language="shellscript"], [language="json"]) {
+  padding-inline-end: 0 !important;
+}
+
+@media (width < 30rem) {
+  #content :is(.accordion, .code-group) pre:is([language="shellscript"], [language="json"]) {
+    font-size: 13px;
+  }
+}
+
+:is(#navbar, .zl-home) :is(a, button):focus-visible, .zl-plot:focus-within {
+  outline: 2px solid var(--zl-accent);
+  outline-offset: 3px;
+}

@@ -1,0 +1,126 @@
+---
+title: "Connect your assistant to Ziplime US"
+sidebarTitle: "Connect with OAuth"
+description: "Sign in through your browser and check that your AI assistant can reach your Ziplime workspace."
+---
+
+Use the hosted **Model Context Protocol (MCP)** server to open saved strategies and run US backtests from chat. All you need is a [Limex account](/guide/getting-started/registration) and a compatible assistant. You can leave your broker disconnected.
+
+## Add the server
+
+Copy this URL into your assistant's **remote MCP server** settings.
+
+```text Server URL
+https://ziplime.limex.com/mcp
+```
+
+Use `ziplime` as the name, **Streamable HTTP** as the transport, and **OAuth** for sign-in. If asked how to register the client, choose **Dynamic Client Registration (DCR)**. Leave custom headers and client credentials empty.
+
+<AccordionGroup>
+  <Accordion title="Codex app and CLI" icon="terminal">
+    **In the desktop app**, open **Settings → MCP servers → Add server**. Select **Streamable HTTP**, enter the name and URL, then save. Select **Restart** and then **Authenticate** in the server list.
+
+    **For the CLI**, use the command below if you haven’t already added the server in the app. They share the same configuration.
+
+    ```bash Add the server
+    codex mcp add ziplime --url https://ziplime.limex.com/mcp
+    ```
+
+    If the browser doesn't open automatically, start sign-in with this command.
+
+    ```bash Sign in
+    codex mcp login ziplime
+    ```
+
+    After sign-in, run `codex mcp list` or use `/mcp` in a Codex session to check the connection. See [Codex MCP settings](https://developers.openai.com/codex/mcp).
+  </Accordion>
+  <Accordion title="Claude Code" icon="code">
+    Run this command in the project where you want to use Ziplime.
+
+    ```bash Add the server
+    claude mcp add --transport http ziplime https://ziplime.limex.com/mcp
+    ```
+
+    Start Claude Code, enter `/mcp`, select **ziplime**, and choose **Authenticate**. After sign-in, check `/mcp` again or run `claude mcp list` in your terminal. See [Claude Code MCP setup](https://code.claude.com/docs/en/mcp).
+  </Accordion>
+  <Accordion title="Claude on the web and desktop" icon="desktop">
+    1. Open **Connectors** and select **+ Add → Add custom connector**.
+    2. Paste the server URL and select **Continue**. Check the name and set **Sign-in method** to **OAuth**.
+    3. Choose **Automatic registration (DCR)** and select **Add**. Select **Connect** to sign in.
+    4. In a conversation, open **+ → Connectors** and enable Ziplime.
+
+    In a managed workspace, an owner may need to add the connector first.
+
+    See [Claude custom connectors](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp).
+  </Accordion>
+  <Accordion title="ChatGPT on the web" icon="message">
+    1. Open [ChatGPT Plugins](https://chatgpt.com/plugins) and choose **+ → Add custom MCP server**.
+    2. Enter the name and server URL above. Choose **OAuth** and **DCR** if offered.
+    3. Review the requested access and select **Create as a plugin**. Install the plugin and complete sign-in when prompted.
+    4. In a chat, type `@` and select **ziplime**.
+
+    If you don't see the option to add a server, check your [workspace permissions for custom MCP servers](https://developers.openai.com/api/docs/guides/custom-mcp-server).
+  </Accordion>
+  <Accordion title="Cursor" icon="arrow-pointer">
+    Use `.cursor/mcp.json` for one project or `~/.cursor/mcp.json` for all projects. If the file already exists, add only the `ziplime` entry inside `mcpServers`.
+
+    ```json mcp.json
+    {
+      "mcpServers": {
+        "ziplime": {
+          "url": "https://ziplime.limex.com/mcp"
+        }
+      }
+    }
+    ```
+
+    In [Cursor's MCP settings](https://cursor.com/docs/context/mcp), enable **ziplime** and follow the browser sign-in prompt. Check that the tools appear in Agent.
+  </Accordion>
+  <Accordion title="Perplexity" icon="magnifying-glass">
+    If your workspace offers [custom remote connectors](https://www.perplexity.ai/en-GB/changelog/what-we-shipped---march-13-2026), open **Connectors** and add a remote MCP server. Enter the name and URL above, select **OAuth**, and connect. After sign-in, enable the connector in your query.
+  </Accordion>
+</AccordionGroup>
+
+## Sign in through your browser
+
+1. **Start from your assistant.** Select **Connect** or **Authenticate**. If the terminal prints a sign-in link, open that link in your browser.
+2. **Check the account.** On the Ziplime page, confirm the app name and select its connect button, for example **Connect to Claude**. Sign in with the email you use for Ziplime. An active Limex session can complete this step automatically.
+3. **Return to the assistant.** Allow the browser to return to the app. Wait for Ziplime's tools to appear. If needed, open a new chat and enable the connector there.
+
+<Tip>
+  Your assistant receives access through the browser redirect. Keep passwords, access tokens, and sign-in links out of chat and configuration files.
+</Tip>
+
+## Check the connection
+
+Paste this into the assistant. It only reads the server and session details.
+
+```text Connection check
+Use ziplime. Call version and whoami.
+Show the web host and summarize my permissions.
+Omit personal details, account IDs, and credentials.
+Do not change anything or run a backtest.
+```
+
+Look for `web_base` equal to `https://ziplime.limex.com`. The `version` tool identifies the server. Check `whoami` separately to see whether your session can manage strategies and save backtests.
+
+<Card title="Run a backtest from chat" icon="chart-line" href="/guide/mcp/usage">
+  Try a read-only request, check an AAPL strategy, and decide when to spend a run.
+</Card>
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="The browser never opens or sign-in stalls">
+    Start a fresh connection from the assistant. Allow the sign-in window to open and leave the app or CLI running until the redirect finishes. Use the latest sign-in link only. The server URL ends in `/mcp`. Paths such as `/mcp/connect` and `/mcp/sse` won't work as server URLs.
+  </Accordion>
+  <Accordion title="I get a 401 or a session error">
+    Remove any custom Authorization header from this connection. Reconnect with OAuth and run the connection check again. If `whoami` reports `token_problem` or an inactive session, sign in again with the account that owns the strategies.
+  </Accordion>
+  <Accordion title="The assistant can't find my tools or strategies">
+    Enable the connector for the current chat. Check that your workspace allows custom MCP servers. If your strategies are missing, compare the account in [Backtesting](https://ziplime.limex.com/strategies/backtest) with the one you used in the browser. Ask for `ziplime` explicitly if you also use the [local Python server](/language/introduction/local-mcp).
+  </Accordion>
+  <Accordion title="I can read results but can't start a run">
+    Ask for `whoami` and `get_account_limits`. Check write permissions, remaining quick or full runs, and the concurrent run limit before retrying. See [plans and limits](/guide/plans/pricing-and-registration).
+  </Accordion>
+</AccordionGroup>

@@ -1,35 +1,27 @@
 ---
-title: "Product Features"
-description: "Timeframes, costs, migration, and transparency"
+title: "Backtest settings"
+description: "Choose a date range, bar interval, starting cash, and benchmark for a reproducible run."
 ---
 
-## Timeframes and history depth
+Open a strategy in [Backtesting](https://ziplime.limex.com/strategies/backtest). Check the settings in **Backtest** before selecting **Run**.
 
-The minimum backtesting interval is one minute, with aggregation available at 2, 3, 4 minutes or any larger interval. Historical data goes back to **2005**, with a 15-minute market data delay.
+| Setting | What to check |
+| --- | --- |
+| Instruments | Check each US stock or ETF symbol and its available history. A fund can start trading after your test begins. |
+| Date range | Record the actual start and end dates. A rolling one-year window changes as time passes. |
+| Bar interval | Use **d1** for a rule evaluated once per session. With intraday bars, specify the time of day and how often to evaluate the rule. |
+| Starting capital | Use the same amount across comparisons. A small target may round down to zero shares. |
+| Benchmark | Choose a reference for the same dates. A fully invested index has different exposure from a strategy that holds cash. |
+| Trading costs | Check commissions and slippage. These assumptions matter most when the strategy trades frequently. |
 
-## Cost modeling
+## Match the interval to the rule
 
-Broker commissions are factored into backtests by default, so results are closer to reality. Commissions can also be configured in detail for a specific case.
+A 20-bar window covers 20 sessions on daily bars. On five-minute bars it covers 100 minutes of observed bars. If you want an intraday strategy to use a daily average, state both intervals in the prompt.
 
-## Bringing strategies from other platforms
+For the local engine, see [Data and timeframes](/language/writing-strategies/timeframes-and-history). For the limits of bar-based data, see [Execution limits](/language/limitations/not-for-hft).
 
-Many users already have strategies built on other platforms. Ziplime's AI can convert that code into Python for its own engine. Supported sources include:
+## Keep a comparison useful
 
-- **MetaTrader** (MQL4 / MQL5)
-- **Quik** (Lua)
-- **TradingView** (Pine Script)
-- **Quantopian** and **Zipline**
-- **QuantConnect** and **Lean**
-- Any existing Python code
+Save the baseline before editing the strategy. Change one setting, rerun, and compare the first session where the decisions diverge. Use [the report guide](/guide/getting-started/results) to separate differences in signals from differences in fills.
 
-This means the platform doesn't lock users into one framework — years of accumulated work can be brought over and continued inside Ziplime. See [Migrating to Ziplime](/language/migrating/from-metatrader) for platform-specific notes.
-
-## Algorithm transparency
-
-The trading algorithm in Ziplime is never a black box. You always see your strategy's code and understand the exact rules it trades by. This sets it apart from closed robo-advisors and signal services, where the logic is hidden.
-
-## Where Ziplime doesn't fit
-
-The engine is not built for ultra-fast strategies — high-frequency trading (HFT) and latency arbitrage, where fractions of a second decide the outcome. The engine is Python-based (with select components accelerated in Rust), which isn't sufficient for that class of problem.
-
-This is a deliberate positioning choice, not a shortcoming: Ziplime is about meaningful strategies on one-minute-and-above intervals, not a race for milliseconds. High-frequency trading isn't accessible to retail users in the first place — it's the domain of large professional participants. See [Limitations](/language/limitations/not-for-hft) for more detail.
+If you already have code, [import a strategy](/language/writing-strategies/three-levels) and match the original run settings first.

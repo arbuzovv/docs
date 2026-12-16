@@ -1,0 +1,10 @@
+# Keep the unused Mintlify starter pages out of the published site and search.
+api-reference/
+development.mdx
+essentials/
+introduction.mdx
+quickstart.mdx
+snippets/snippet-intro.mdx
+
+# Events for a separate market
+guide/plans/championships-and-events.mdx

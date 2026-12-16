@@ -16,8 +16,24 @@ description: "Key terms used throughout the Ziplime docs"
     Testing a strategy against historical data to see how it would have performed in the past.
   </Accordion>
 
+  <Accordion title="Bar">
+    A summary of trading during an interval. A daily bar normally includes the open, high, low, close, and volume for one session.
+  </Accordion>
+
+  <Accordion title="Simple moving average (SMA)">
+    The arithmetic mean of a fixed number of observations. The [AAPL walkthrough](/guide/getting-started/how-it-works) averages the previous 20 closes and compares that value with today's close.
+  </Accordion>
+
+  <Accordion title="Signal and target weight">
+    A signal is the result of evaluating a rule. A target weight is the fraction of portfolio value the strategy wants to hold in an instrument. A 25% target means a quarter of the portfolio.
+  </Accordion>
+
+  <Accordion title="Order and fill">
+    An order requests a transaction. A fill is an execution of some or all of that order. A single order can have several fills. See [Read a backtest report](/guide/getting-started/results).
+  </Accordion>
+
   <Accordion title="Portfolio, pairs, momentum strategy">
-    Common strategy types: managing a basket of instruments, trading a pair of assets against each other, or following market momentum. Ziplime supports any strategy type.
+    Common strategy types: managing a basket of instruments, trading a pair of assets against each other, or following market momentum.
   </Accordion>
 
   <Accordion title="Benchmark">
@@ -40,8 +56,12 @@ description: "Key terms used throughout the Ziplime docs"
     A decline in portfolio value from its peak; maximum drawdown is the deepest such decline.
   </Accordion>
 
-  <Accordion title="Sharpe ratio, Calmar ratio, alpha, beta, profit factor">
-    Standard strategy-quality metrics that express risk-adjusted return and performance relative to the market.
+  <Accordion title="Sharpe ratio and Calmar ratio">
+    The Sharpe ratio relates average excess return to the variability of excess returns. The Calmar ratio divides annualized return by the magnitude of maximum drawdown.
+  </Accordion>
+
+  <Accordion title="Alpha, beta, and profit factor">
+    Beta describes sensitivity to a benchmark. Alpha estimates return unexplained by the chosen model. Profit factor divides gross trading profits by the absolute value of gross trading losses.
   </Accordion>
 
   <Accordion title="Versioning">
@@ -56,8 +76,8 @@ description: "Key terms used throughout the Ziplime docs"
     A well-known (now defunct) algorithmic trading platform built on Zipline.
   </Accordion>
 
-  <Accordion title="MarketData.TA">
-    Ziplime's internal service that supplies market data to the platform.
+  <Accordion title="Paper trading">
+    Evaluating a strategy on incoming prices with simulated orders and positions. See [Paper and live trading](/guide/platform/real-trading).
   </Accordion>
 
   <Accordion title="Global Auth">
@@ -65,7 +85,7 @@ description: "Key terms used throughout the Ziplime docs"
   </Accordion>
 
   <Accordion title="Lime Trader (REST API)">
-    Lime Trading's programmatic REST API for order execution; also a standalone product for users who build their own trading systems. See [lime.co/rest-api-python-sdk](https://lime.co/rest-api-python-sdk/).
+    Lime Trading's API for developers who build their own order execution systems. See [lime.co/rest-api-python-sdk](https://lime.co/rest-api-python-sdk/).
   </Accordion>
 
   <Accordion title="Lime Direct">

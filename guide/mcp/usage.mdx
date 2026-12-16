@@ -1,0 +1,159 @@
+---
+title: "Run a backtest from chat"
+sidebarTitle: "Prompts and backtests"
+description: "Check an AAPL strategy, run it on US market data, and trace a simulated order to its fill."
+---
+
+[Connect Ziplime US](/guide/mcp/connect) first. Paste the prompts below into the same chat, one at a time. Stop after any step. The first two steps leave your workspace unchanged and use no backtest quota.
+
+## 1. Check your workspace
+
+```text Read only
+Use ziplime for this conversation. Call get_account_limits.
+Show how many quick and full backtests I have left this period.
+Use list_strategies to show up to five of my strategies with links.
+Do not create, edit, or run anything.
+```
+
+An empty list is normal for a new account. If you've already saved a strategy, you can [inspect its results](#5-inspect-a-saved-run) without starting another run.
+
+## 2. Draft and check the code
+
+Try the same rule as the [web quickstart](/guide/getting-started/how-it-works). The target is the **total weight** in AAPL. A 25% target on two consecutive days doesn't mean buying another 25% on day two.
+
+```text Draft only
+Read the hosted engine_rules from get_strategy_language_reference.
+Write a daily AAPL strategy. At each close, compare today's close
+with the mean of the previous 20 closes. Exclude today.
+Wait for 20 valid prior closes. Target 25% of the portfolio in
+AAPL when above the average and 0% otherwise. Leave the rest in cash.
+Use check_strategy_code with target "backtest" and frequency "1d".
+Show the code, any blocking errors, and warnings. Stop before saving or running.
+```
+
+Fix any `blocking` errors and review `warnings`. A clean check confirms the code passed the static rules. It can't tell you whether the strategy will trade.
+
+<Accordion title="See the hosted Python example" icon="code">
+  Ziplime supplies `pl` and `MarketOrder`. The hosted engine accepts two async functions and no imports. Set dates, capital, and execution options when you run the backtest.
+
+  ```python AAPL · daily bars
+  async def initialize(context):
+      context.asset = await context.symbol("AAPL")
+
+
+  async def handle_data(context, data):
+      asset = context.asset
+      today = await data.current(assets=[asset], fields=["close"])
+      if today.is_empty() or today["close"][0] is None:
+          return
+
+      history = await data.history(
+          assets=[asset], fields=["close"], bar_count=21
+      )
+      prior = history.filter(pl.col("date") < today["date"][0])
+      closes = prior.sort("date").tail(20)["close"]
+      if len(closes) < 20 or closes.null_count():
+          return
+
+      target = 0.25 if today["close"][0] > closes.mean() else 0.0
+      await context.order_target_percent(
+          asset=asset, target=target, style=MarketOrder()
+      )
+  ```
+
+  Requesting 21 bars leaves room to filter out today's bar. Only the last 20 earlier closes enter the average. For Python on your own machine, see the [local example](/language/strategy-language/first-strategy).
+</Accordion>
+
+## 3. Try a quick run
+
+The two run modes have separate [plan limits](/guide/plans/pricing-and-registration). Pick a mode based on what you want to check.
+
+| Mode | Dates | Result |
+| --- | --- | --- |
+| `quick` | Most recent sessions, even if you supply dates | An immediate check. No saved version. |
+| `full` | The window you request | A new version in the strategy's history. Requires a saved strategy. |
+
+```text One quick run
+Run the checked code once with run_backtest in quick mode on daily bars.
+Report success, the dates actually used if available, and any warnings.
+Do not save a strategy, retry automatically, or start a full run.
+```
+
+Expect `recorded=false`. A short run can finish without a trade. Use it to catch runtime errors before testing a longer period.
+
+## 4. Save a private version
+
+This step **creates a private strategy and uses one full run**. Review the code and settings before approving the actions in your assistant.
+
+```text One full run
+Check for a strategy named "AAPL 20D example". If one exists, stop
+and ask me which strategy to use. Otherwise, use create_strategy
+to save the checked code as a private strategy with that name.
+Pass the strategy ID and the checked code to run_backtest in full mode.
+Use 2024-01-02 through 2024-12-31, frequency "1d", $10,000 starting
+capital, SPY@ARCX as the benchmark, and same_bar_execution=false.
+Submit once. Return the version label, status, and Ziplime link.
+Do not publish the strategy or start live trading.
+```
+
+A `pending` status means Ziplime has queued the run. If the chat lost the response, ask for `list_backtest_versions` to locate the run before submitting anything else.
+
+```text Check progress
+Use get_backtest with the backtest_id from this run. If it is still
+pending, check its status again in a moment. Do not resubmit it.
+```
+
+- **`success`** — open the result link or continue below.
+- **`error`** — ask for the engine message from `calc_log`. Check the corrected code before deciding whether to use another run.
+
+## 5. Inspect a saved run
+
+Replace the example name if you're using another strategy. Open the [report](/guide/getting-started/results) alongside the chat to check the numbers.
+
+```text Read a saved result
+Find "AAPL 20D example" and its latest successful backtest.
+Show the version, dates, and link. Compare cumulative return and
+maximum drawdown for the strategy and its benchmark in a table.
+Match the first filled buy to its trade. Show exchange-local time,
+shares, fill price, and commission. Check the position that day.
+Flag missing or truncated data. Do not run or change anything.
+```
+
+The assistant can use `get_backtest_metrics` for both columns of the comparison. For the fill, it can match `get_backtest_orders` to `get_backtest_trades` using the ticker, quantity, and `created_iso` time, then check `get_backtest_positions` for that date. A partially filled order can have more than one trade.
+
+## More prompts to try
+
+You can also ask in plain English. For example, “Which of my saved AAPL runs had the smallest drawdown in 2024?” Add a tool name when you want to specify how the assistant should answer.
+
+<AccordionGroup>
+  <Accordion title="Compare two saved versions">
+    ```text Compare results
+    For "AAPL 20D example", use list_backtest_versions to find the last
+    two successful runs. If there are fewer than two, stop.
+    Check dates, capital, bar size, and costs before using compare_backtests.
+    Show the change in return and maximum drawdown. Flag differences
+    in the settings. Leave both versions unchanged.
+    ```
+  </Accordion>
+  <Accordion title="Screen US stocks">
+    ```text Screen the latest bar
+    Use list_universes to confirm Q100US is available.
+    Find stocks with a price above their previous 20-day average.
+    Validate the screen with check_strategy_code, target "screen".
+    Run screen_market once and show up to ten matches with the ticker,
+    price, average, and observation date. Do not create a strategy.
+    ```
+
+    A screen returns matches at the latest bar. Prices can still change during the trading session.
+  </Accordion>
+  <Accordion title="Look up a ticker or dataset">
+    ```text Find data
+    Use search_tickers to look up AAPL and list_alternative_datasets
+    to find datasets about insider transactions. Show the available
+    fields and date coverage where reported. Which field tells me when
+    a filing became public? Do not run a simulation.
+    ```
+
+    Use the publication date to decide when a strategy could first have known about a transaction.
+  </Accordion>
+</AccordionGroup>

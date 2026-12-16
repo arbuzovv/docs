@@ -1,24 +1,28 @@
 ---
-title: "Real Trading"
-description: "Going from backtest to a live account"
+title: "Paper and live trading"
+description: "Understand what changes when a strategy moves from historical prices to a connected account."
 ---
 
-A finished strategy can be launched on a real account directly from Ziplime.
+A [backtest](/guide/getting-started/how-it-works) replays historical bars. **Paper trading** evaluates the rules on incoming market data and simulates the fills. **Live trading** sends orders to a real brokerage account.
 
-Live trading runs through the broker [**Lime Trading**](https://lime.co), via [**Lime Trader (REST API)**](https://lime.co/rest-api-python-sdk/): connecting is a matter of a click and a few trading parameters, with no manual integration work.
+<Warning>
+  Live trading can lose money. Historical and paper results cannot guarantee future returns or execution prices.
+</Warning>
 
-## Where the algorithm runs
+## Review a paper run
 
-In live trading, your strategy executes on Ziplime's own servers — not on your computer. That means:
+Use a saved strategy version and record its symbols, bar interval, target weights, and cost assumptions. Compare a few decisions with the [backtest report](/guide/getting-started/results). Check whether an order remained open across bars and whether the next decision accounted for it.
 
-- No need to rent a VPS.
-- No need to keep a browser tab open.
-- No need to keep your computer powered on.
+## Check the connection
 
-Once launched, the strategy trades on its own, around the clock.
+The [Ziplime web platform](https://ziplime.limex.com/home) describes broker connections through SnapTrade. Check the broker and account options shown in your signed-in session. Availability depends on the account.
 
-The path from idea to live account closes in a single click: you don't need to build a broker integration or stand up your own infrastructure.
+Before enabling live orders, verify the selected account, capital allocation, allowed instruments, and order limits. Locate the controls to pause or disconnect the strategy and check outstanding orders directly with your broker.
 
-## Running locally
+## Monitor a running strategy
 
-Because the underlying engine is open source, you can always choose to run everything locally on your own hardware. Local execution requires technical setup and is intended for advanced users — the cloud version is built for convenience and a fast start with no configuration.
+The hosted strategy runs in the cloud. Closing the browser tab does not stop it. Compare submitted orders with actual fills and reconcile the position and cash balance with the broker's records.
+
+## Local execution
+
+Developers running the open-source engine manage their own process and credentials. See the [Lime Trader SDK adapter](/language/writing-strategies/live-trading) for the local API and its order guards.

@@ -1,20 +1,58 @@
 ---
-title: "Three Levels of Working with the Platform"
-description: "A platform that grows with you"
+title: "Write a strategy prompt"
+sidebarTitle: "Chat, blocks, and code"
+description: "Describe a rule in chat, refine it with blocks, and inspect the generated Python."
 ---
 
-Ziplime is designed for gradual growth — from complete beginner to experienced developer. The platform scales with the user rather than forcing everyone through the same workflow.
+A useful prompt tells Ziplime what to trade, when to measure the signal, how much to hold, and when to exit. Include a case where the strategy should do nothing.
 
-<Steps>
-  <Step title="Level 1 — Chat">
-    Just write in the chat and talk to the agent team. This is the lowest possible barrier to entry — no special knowledge is required.
-  </Step>
-  <Step title="Level 2 — Code blocks">
-    Add ready-made blocks directly into the code, and the code is rewritten to incorporate them. This unlocks hundreds of indicators and data sources that are hard to reach through chat alone.
-  </Step>
-  <Step title="Level 3 — Full code">
-    Read and edit the code directly, without going through the AI. Maximum control and flexibility.
-  </Step>
-</Steps>
+## Start in AI-chat
 
-One product covers the needs of both an absolute beginner and an experienced quantitative analyst.
+In [Backtesting](https://ziplime.limex.com/strategies/backtest), select **Create strategy**. Pick one example and paste it into **AI-chat**.
+
+<Tabs>
+  <Tab title="Moving average">
+    ```text AAPL prompt
+    Use daily bars for AAPL. Compare the close with the mean
+    of the previous 20 closes, excluding today.
+    Target 25% of the portfolio above the mean and 0% otherwise.
+    Wait for a full window and leave the rest in cash.
+    ```
+
+    Check what happens when the close equals the average. This rule sets a zero target. [Run the walkthrough](/guide/getting-started/how-it-works).
+  </Tab>
+  <Tab title="Monthly rebalance">
+    ```text ETF prompt
+    On the first trading session of each month, target 30% in SPY
+    and 20% in QQQ. Keep the rest in cash.
+    Leave the portfolio alone between rebalances.
+    Show the dates of each rebalance and the resulting weights.
+    ```
+
+    Look at a month that begins on a weekend. The first trading session may be several days into the month.
+  </Tab>
+  <Tab title="Weekly decline">
+    ```text MSFT prompt
+    Compare MSFT's close to its close five sessions ago.
+    After a decline of at least 5%, target 10% of the portfolio.
+    Exit after five trading sessions. Ignore new signals
+    while a position or order is open. Use daily bars.
+    ```
+
+    Ask the agent to explain when the holding period starts. A signal and its first fill can occur on different days.
+  </Tab>
+</Tabs>
+
+## Change one rule with a block
+
+Open **Blocks** and search for a symbol, factor, indicator, or risk control. For the moving average example, look under **Indicators** for **SMA**. Before running again, check the selected period and whether the block includes the current close.
+
+## Inspect the code
+
+Find where the code looks up the ticker, reads the prices, and sets the position size. Explain the intended behavior to the [AI agents](/guide/platform/ai-agent-team) if the generated logic differs from your prompt.
+
+- `initialize` stores the asset and settings.
+- `handle_data` evaluates the rule on each bar.
+- A target of `0.25` means 25% of portfolio value. A target of `0.0` requests an exit.
+
+Follow the hosted editor's Python rules. Local examples can include imports and reporting hooks that the hosted environment restricts. See [local and hosted environments](/language/introduction/local-mcp#local-and-hosted).

@@ -1,9 +1,14 @@
 ---
-title: "Overview"
-description: "The language surface you use inside a Ziplime algorithm file"
+title: "Ziplime Python API"
+sidebarTitle: "API overview"
+description: "Choose a lifecycle hook, read market data, place orders, and record what the strategy decided."
 ---
 
-An algorithm file is an ordinary Python module. The engine imports it, so you can `import numpy`, `polars`, `talib` or anything else installed, and it calls the functions it finds by name:
+<Tip>
+  New to the engine? [Run a complete AAPL example](/language/strategy-language/first-strategy) or jump to the [API map](#api-map). For the hosted editor, start with the [web quickstart](/guide/getting-started/how-it-works).
+</Tip>
+
+A local algorithm file is an ordinary Python module. The engine imports it, so you can `import numpy`, `polars`, `talib` or anything else installed, and it calls the functions it finds by name:
 
 - `context` stores your strategy state and exposes the trading API.
 - `data` gives access to current and historical market data.
@@ -34,8 +39,6 @@ async def handle_data(context, data):
 ## Minimal algorithm
 
 ```python
-from ziplime.finance.execution import MarketOrder
-
 SYMBOLS = ["AAPL", "MSFT", "NVDA"]
 
 
@@ -65,7 +68,7 @@ async def handle_data(context, data):
 
 ## Async rule of thumb
 
-Everything that touches the engine is awaited:
+Await asset lookups, market data reads, and order submissions. Calendar checks, `context.get_open_orders()`, and `context.record()` are synchronous.
 
 ```python
 from ziplime.finance.execution import MarketOrder
@@ -121,5 +124,5 @@ order = await context.order_target_percent(asset, 0.25, style=MarketOrder())
 8. [Point-in-time datasets](/language/strategy-language/point-in-time-datasets)
 9. [Vectorized signals](/language/strategy-language/vectorized-signals)
 10. [Venues and calendars](/language/strategy-language/venues-and-calendars)
-7. [Pipelines](/language/strategy-language/pipelines)
-8. [Migrating from classic Zipline](/language/strategy-language/zipline-migration)
+11. [Pipelines](/language/strategy-language/pipelines)
+12. [Migrating from classic Zipline](/language/strategy-language/zipline-migration)

@@ -3,15 +3,15 @@ title: "Costs & Commissions"
 description: "How commissions and slippage are modeled, and their defaults"
 ---
 
-Every fill pays a commission and a slippage model, and commission reaches the cost basis and realised P&L, not only cash. What a run charges by default depends on how you start it.
+Every fill pays a commission and a slippage model, and commission reaches the cost basis and realized P&L, not only cash. What a run charges by default depends on how you start it.
 
 ## Defaults
 
 |  | `run_simulation(...)` | `ziplime run` |
 | --- | --- | --- |
-| Equities | `PerShare(cost=0.001)` — \$0.001 per share, no minimum | `PerShare(cost=0.0)` — **no commission** unless `--commission-per-share` |
-| Futures | `PerContract(cost=0.85)` plus exchange fees by root symbol | same |
-| Options | `PerOptionContract()` — $$0.65 per contract plus $$0.05 exchange fee | same |
+| Equities | 0.001 USD per share, no minimum | Zero unless you set `--commission-per-share` |
+| Futures | 0.85 USD per contract plus exchange fees by root symbol | same |
+| Options | 0.65 USD per contract plus a 0.05 USD exchange fee | same |
 | Bonds | `PerBondTurnover(cost=0.0003)` — 3 bps of turnover | same |
 | Equity slippage | `FixedBasisPointsSlippage(basis_points=5.0, volume_limit=0.1)` | `--slippage-bps 5.0`, same volume cap |
 | Futures slippage | `VolatilityVolumeShare(volume_limit=0.05)` | same |
@@ -29,7 +29,7 @@ from ziplime.finance.commission.per_trade import PerTrade
 
 | Model | Asset class | Charges |
 | --- | --- | --- |
-| `PerShare(cost, min_trade_cost)` | Equities | Per share, with an optional minimum per trade |
+| `PerShare(cost, min_trade_cost)` | Equities | Per share. Pass `min_trade_cost=0.0` for no minimum |
 | `PerDollar(cost)` | Equities | A fraction of traded value |
 | `PerTrade(cost)` | Any | A flat fee per trade |
 | `PerContract(cost, exchange_fee, min_trade_cost)` | Futures | Per contract, plus exchange fees |
@@ -40,7 +40,7 @@ from ziplime.finance.commission.per_trade import PerTrade
 
 ## Slippage models
 
-| Model | Behaviour |
+| Model | Behavior |
 | --- | --- |
 | `FixedBasisPointsSlippage(basis_points=5.0, volume_limit=0.1)` | Fixed price impact; each fill is capped at `volume_limit` of the bar's volume. `basis_points=0` is a control run that is still volume-capped |
 | `VolatilityVolumeShare(volume_limit=...)` | Futures impact scaled by volatility and volume share |

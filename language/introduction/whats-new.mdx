@@ -1,7 +1,13 @@
 ---
 title: "What's New"
-description: "Changes in 2.10.3 and 2.11.0, and what to do when upgrading"
+description: "Selected engine changes from 2.10.3 through 2.12.0 and what to check when upgrading"
 ---
+
+## 2.12.0
+
+[Parameter sweeps](https://github.com/Limex-com/ziplime/blob/master/docs/backtesting/parameter-sweeps.md) let you compare combinations of settings from a single strategy file. Use `ziplime sweep check` to check the configuration and `ziplime sweep run` to evaluate it. The engine can also compare the results across [synthetic price paths](https://github.com/Limex-com/ziplime/blob/master/docs/backtesting/synthetic-data.md).
+
+Before comparing results with an older run, fix the data, costs, and test period. Review the [release notes](https://github.com/Limex-com/ziplime/blob/master/release-notes.md) for changes to position lookup and optional acceleration packages.
 
 ## 2.11.0
 
@@ -10,7 +16,7 @@ Each listing now keeps its own venue's trading hours, so one backtest can hold i
 **Upgrading from 2.10.3**
 
 - Single-market backtests are unchanged: a run whose listings all trade on the simulation's own calendar gives the same results.
-- Moscow venues need [zipfinam](https://github.com/arbuzovv/zipFinam) (1.26.10.1 or later). Ziplime itself ships no calendar for MISX or RTSX; without zipfinam, Moscow listings are judged by the simulation's calendar, as before.
+- If you mix venues, check the [built-in calendars](/language/strategy-language/venues-and-calendars#built-in-venues). Listings without a registered venue calendar use the simulation calendar.
 
 **Results that change**
 

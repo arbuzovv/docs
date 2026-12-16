@@ -24,7 +24,7 @@ A run whose listings all trade on the simulation's own calendar gives the same r
 | ICE: `IFEU`, `IFLL`, `IFUS` | `IEPA` |
 | Crypto: `KRME`, `_BNCC`, `_BNCF` | `24/7` |
 
-Moscow is not built in: [zipfinam](https://github.com/arbuzovv/zipFinam) (1.26.10.1 or later) registers `MISX` on `XMOS` and `RTSX` on its own FORTS calendar. Without it, Moscow listings are judged by the simulation's calendar.
+For example, a Nasdaq listing on `XNGS` and an ETF on `ARCX` both use the `XNYS` calendar. Use the listing’s MIC for identification and the calendar name for the simulation clock.
 
 ## Clocking a mixed run
 
@@ -66,7 +66,7 @@ my_venues = "my_package.venues:VENUES"     # a {MIC: calendar name} mapping, or 
 
 ```toml
 [project.entry-points."ziplime.address_schemes"]
-algopack = "zipfinam.algopack:mount_address"
+research = "my_package.research:mount_address"
 ```
 
 A mount is called as `mount(address, *, asset_service, start_date, end_date, trading_calendar)` and returns a `DataSource` (or an awaitable of one). It should accept and ignore keyword arguments it doesn't use. `hf://` is built in.

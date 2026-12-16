@@ -1,20 +1,27 @@
 ---
-title: "Three Levels of Strategy Development"
-description: "Chat, code blocks, or full Python"
+title: "Import a strategy"
+description: "Bring an existing rule into Ziplime and check the converted strategy against the original."
 ---
 
-You don't have to start by writing code. Ziplime supports three ways to build a strategy, and you can move between them freely.
+Open [Backtesting](https://ziplime.limex.com/strategies/backtest) and use **Import Strategy**. Choose the original platform and upload your strategy file. The importer accepts Python, Pine Script, and C# files. For other languages, describe the rules in [AI-chat](/guide/platform/three-levels).
 
-<Tabs>
-  <Tab title="Chat">
-    Describe your idea in plain language, and the [AI agent team](/guide/platform/ai-agent-team) writes the Python code for you — including data wiring, error fixes, and optimization suggestions. No programming knowledge required.
-  </Tab>
-  <Tab title="Code blocks">
-    Insert ready-made blocks directly into the generated code (indicators, data sources, order logic), and the surrounding code is rewritten to incorporate them. This gives access to functionality that's hard to reach through chat alone, without requiring you to write Python from scratch.
-  </Tab>
-  <Tab title="Full code">
-    Write and edit the strategy's Python directly against the Ziplime/Zipline API, with no AI in the loop. This is the level for users who want full control — custom data handling, custom order logic, or code brought over from another platform.
-  </Tab>
-</Tabs>
+Before sharing a file, remove credentials, account identifiers, and any code you do not have permission to share.
 
-All three levels produce the same kind of artifact: a Python strategy that runs on the same engine, whether it was typed by hand or generated from a chat description.
+## Choose your starting point
+
+| Strategy source | First thing to check |
+| --- | --- |
+| [TradingView](/language/migrating/from-tradingview) | Does the script define entries and exits or only display an indicator? |
+| [QuantConnect and Lean](/language/migrating/from-quantconnect) | Match the data resolution, warm-up, and scheduled callbacks. |
+| [Zipline and Quantopian](/language/migrating/from-zipline-quantopian) | Check async calls and the [API conversion table](/language/strategy-language/zipline-migration). |
+| [MetaTrader](/language/migrating/from-metatrader) | Translate lot sizes and check how price spreads affect fills. |
+| [Quik](/language/migrating/from-quik) | Identify broker-specific events and order-routing assumptions. |
+| [Other Python code](/language/strategy-language/algorithm-file) | Move setup into `initialize` and per-bar decisions into `handle_data`. |
+
+## Verify the conversion
+
+1. Run the original strategy on a short period with a known trade. Save its timestamps, prices, and share count.
+2. Use the same symbols, period, interval, starting cash, and costs in Ziplime.
+3. Compare signals first. If they match, compare orders, then fills. Differences in timing, adjustments, or costs can explain a different final balance.
+
+After importing, you can refine the strategy through [chat, blocks, or Python](/guide/platform/three-levels). For a local run, follow [Install and run](/language/introduction/install-and-run).

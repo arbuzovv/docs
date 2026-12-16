@@ -1,0 +1,39 @@
+---
+title: "Troubleshoot a backtest"
+sidebarTitle: "Troubleshooting"
+description: "Find the first point where the data, signal, order, or fill differs from what you expected."
+---
+
+For a web run, start with the [report views](/guide/getting-started/results). The code below uses the local engine and the [AAPL strategy](/language/strategy-language/first-strategy#code).
+
+## No prices or symbols
+
+- Run `ziplime bundles` and check the bundle name, interval, and date range. The [instrument list](/language/introduction/install-and-run#quick-start) must be loaded before bars.
+- Resolve the ticker with `await context.symbol("AAPL")`. Add a venue only if you know its code and the listing exists in the data.
+- Count the rows returned by `data.history`. A 20-session average needs 20 earlier closes. Weekends and exchange holidays can make 20 calendar days too short.
+- Use `frame["close"][0]` to read a single current value. The frame is a Polars DataFrame and has no `.iloc`.
+
+## No orders {#no-orders}
+
+In `handle_data`, insert this after computing `target` and before submitting the order.
+
+```python
+context.record(
+    rows=len(history),
+    above_average=close > sma,
+    desired_weight=target,
+    has_open_order=bool(context.get_open_orders(asset)),
+)
+```
+
+Check these columns in your performance table. If every target is zero and the portfolio starts empty, there is nothing to sell. If a positive target produces no order, check available cash, whole-share rounding, existing positions, and [trading controls](/language/strategy-language/scheduling-and-controls#trading-controls).
+
+Verify that `context.symbol`, `data.current`, `data.history`, and `context.order_target_percent` all have `await`. A missing `await` can leave a coroutine unexecuted.
+
+## An order never fills
+
+Inspect [open orders](/language/strategy-language/orders#open-orders). A decision on the last bar has no next bar to execute on. A limit order needs a matching price, and low bar volume can leave a partial fill. Check the [venue calendar](/language/strategy-language/venues-and-calendars) and extend the run by a few sessions.
+
+## Different results from the same code
+
+Compare the bundle version, adjusted prices, session calendar, and frequency. Check [fill timing](/language/strategy-language/orders#fill-timing) explicitly when switching between the CLI and `run_simulation`. Then compare [commission and slippage](/language/writing-strategies/costs-and-commissions). The first session with different inputs is usually more informative than the last row of the report.
