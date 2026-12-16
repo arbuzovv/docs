@@ -1,0 +1,80 @@
+---
+title: "Backtest a moving average in Python"
+sidebarTitle: "First Python strategy"
+description: "Use AAPL daily bars to calculate a signal, set a target weight, and check the first fill."
+---
+
+This walkthrough runs on the **local Python engine**. For the web editor, use the [same rule in AI-chat](/guide/getting-started/how-it-works).
+
+## Load daily prices
+
+Use Python 3.12 or later in a virtual environment. If you have already loaded the instrument list, skip `ziplime ingest-assets`. Download some history before the test period so the moving average can warm up.
+
+```bash
+python -m pip install ziplime
+ziplime ingest-assets
+ziplime ingest -b aapl-daily -s AAPL -f 1d \
+  --start-date 2023-09-01 --end-date 2024-12-31
+```
+
+## Write the strategy {#code}
+
+Save this file as `aapl_sma.py`. The rule compares today's close with the **previous** 20 closes. [`data.history`](/language/strategy-language/market-data#historical-windows) ends before the current bar, so the code reads today's price separately.
+
+```python aapl_sma.py
+from ziplime.finance.execution import MarketOrder
+
+
+async def initialize(context):
+    context.asset = await context.symbol("AAPL")
+    context.period = 20
+
+
+async def handle_data(context, data):
+    asset = context.asset
+    history = await data.history(
+        assets=[asset], fields=["close"], bar_count=context.period
+    )
+    current = await data.current(assets=[asset], fields=["close"])
+    if len(history) < context.period or current.is_empty():
+        return
+
+    close = current["close"][0]
+    sma = history["close"].mean()
+    target = 0.25 if close > sma else 0.0
+    context.record(aapl_close=close, sma=sma, target_weight=target)
+
+    if not context.get_open_orders(asset):
+        await context.order_target_percent(asset, target, style=MarketOrder())
+
+
+def analyze(context, perf):
+    columns = ["aapl_close", "sma", "target_weight", "portfolio_value"]
+    print(perf.reindex(columns=columns).tail())
+```
+
+The strategy records its decision even when it skips an order. The [open-order check](/language/strategy-language/orders#target-orders-and-open-orders) prevents a second request while the previous order is working.
+
+## Run the backtest
+
+Run this command from the directory containing `aapl_sma.py`. The example starts with 10,000 USD, allows fills from the next bar, and uses illustrative costs of 0.005 USD per share and 5 basis points of slippage.
+
+```bash
+ziplime run -f aapl_sma.py -b aapl-daily -s AAPL \
+  --start-date 2024-01-02 --end-date 2024-12-31 \
+  --emission-rate 1d --capital-base 10000 --next-bar-execution \
+  --commission-per-share 0.005 --slippage-bps 5 -o aapl.csv
+```
+
+## Verify the result
+
+1. Open `aapl.csv`. Find the first row with both `aapl_close` and `sma`. Days without enough history have no decision.
+2. Check `target_weight`. It should be `0.25` when `aapl_close > sma` and `0.0` otherwise, including a tie.
+3. Find the first positive target. Compare `orders` on that session with `transactions` and `positions` on the next trading session. An order needs an eligible bar to fill.
+4. Change `context.period` to `10` or `50` and use a different output filename. Compare the number of target changes and the trade dates.
+
+<Note>
+  The [interactive chart](/) illustrates the same calculation with synthetic prices. Your local run uses downloaded bars. The two price series will differ.
+</Note>
+
+[Check common errors](/language/writing-strategies/troubleshooting) · [Explore the Python API](/language/strategy-language/overview) · [Interpret the portfolio](/language/strategy-language/portfolio-and-recording)

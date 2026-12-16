@@ -1,0 +1,151 @@
+---
+title: "Ziplime Docs"
+sidebarTitle: "Documentation home"
+description: "Backtest US stocks and ETFs in the Ziplime web app, with the Python API, or from your AI assistant through MCP."
+mode: "custom"
+---
+
+import { QuickFind } from '/snippets/QuickFind.jsx'
+import { SignalChart } from '/snippets/SignalChart.jsx'
+
+<div className="zl-home not-prose">
+  <section className="zl-cover">
+    <div className="zl-wrap zl-hero">
+      <div className="zl-intro">
+        <div className="zl-eyebrow">Idea <span>→</span> Backtest <span>→</span> Live trading</div>
+        <h1>Ziplime <mark>Docs</mark></h1>
+        <p>Build and test strategies for <strong>US stocks and ETFs</strong>. Use the web app, write Python, or connect your AI assistant with MCP.</p>
+        <div className="zl-actions">
+          <a href="/guide/getting-started/how-it-works" data-keywords="web quick start first backtest backtesting beginner AAPL">Quickstart <span aria-hidden="true">→</span></a>
+          <a href="/language/strategy-language/overview"><span className="zl-api-icon" aria-hidden="true">&lt;/&gt;</span> Python API</a>
+          <a className="zl-mcp" href="/guide/mcp/connect" data-keywords="Model Context Protocol MCP server setup connect AI assistant OAuth Claude Claude Code Claude Desktop Codex Cursor ChatGPT Perplexity">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <path transform="rotate(45 12 12)" d="M9 1v6m6-6v6M4 7h16M6 7v4a6 6 0 0 0 12 0V7M12 17v6" />
+            </svg>
+            MCP setup
+          </a>
+        </div>
+        <QuickFind />
+        <div className="zl-popular">
+          <span>Popular</span>
+          <a href="/language/strategy-language/market-data#historical-windows">data.history</a>
+          <a href="/language/strategy-language/orders#targets">Target orders</a>
+          <a href="/language/strategy-language/orders#fill-timing">Fill timing</a>
+        </div>
+      </div>
+      <SignalChart />
+    </div>
+  </section>
+
+  <div className="zl-wrap">
+    <section aria-labelledby="guides">
+      <h2 id="guides">Start here</h2>
+      <div className="zl-guides">
+        <a href="/guide/platform/three-levels" data-keywords="chat blocks code editor AI">
+          <svg viewBox="0 0 36 36" aria-hidden="true">
+            <path d="M19 5H3v21h5v6l7-6h14V16M9 13h8M9 19h13" />
+            <path d="M27 1v5h5v2h-5v5h-2V8h-5V6h5V1Z" fill="currentColor" stroke="none" />
+          </svg>
+          <h3>Write a strategy prompt</h3>
+          <p>Pick a ticker, an entry rule, and an exit. See how Ziplime turns your prompt into Python.</p>
+        </a>
+        <a href="/language/strategy-language/first-strategy" data-keywords="AAPL SMA moving average backtesting sample">
+          <svg viewBox="0 0 36 36" aria-hidden="true">
+            <path d="M3 5h30v26H3zM3 11h30M8 16l5 5-5 5M17 26h9" />
+            <path d="M6 8h2m2 0h2" />
+          </svg>
+          <h3>Run a Python backtest</h3>
+          <p>Test AAPL locally. Compare each close with a moving average and record the target weight.</p>
+        </a>
+        <a href="/guide/mcp/usage" data-keywords="MCP prompts examples AI assistant chat backtest strategies">
+          <svg viewBox="0 0 36 36" aria-hidden="true">
+            <path d="M2 13h10v10H2zM24 3h10v10H24zM24 23h10v10H24zM12 18h6M24 8h-6v20h6" />
+            <path d="M5 16h4v4H5z" fill="currentColor" stroke="none" />
+          </svg>
+          <h3>Use MCP in chat</h3>
+          <p>Try prompts for Claude, ChatGPT, or Codex. Check a strategy, run a backtest, and compare results.</p>
+        </a>
+        <a href="/guide/getting-started/results" data-keywords="reports drawdown trades fills benchmark">
+          <svg viewBox="0 0 36 36" aria-hidden="true">
+            <path d="M3 3v29h30M8 19l8-8 5 5L32 5m-8 0h8v8M10 28v-5m7 5V17m7 11v-7m7 7V16" />
+          </svg>
+          <h3>Read your results</h3>
+          <p>Match an order to its fill, check the position, and compare drawdown and costs across runs.</p>
+        </a>
+      </div>
+    </section>
+
+    <section aria-labelledby="reference">
+      <h2 id="reference">Browse the docs</h2>
+      <div className="zl-index">
+        <div>
+          <h3>Web platform</h3>
+          <a href="/guide/getting-started/overview">Platform overview</a>
+          <a href="/guide/getting-started/registration">Sign in with Limex</a>
+          <a href="/guide/platform/ai-agent-team">Work with AI agents</a>
+          <a href="/guide/mcp/connect" data-keywords="login DCR whoami Streamable HTTP remote hosted">Connect with MCP</a>
+          <a href="/guide/platform/product-features">Backtest settings</a>
+          <a href="/guide/product/two-environments" data-keywords="US stocks ETFs">US market coverage</a>
+          <a href="/guide/platform/real-trading" data-keywords="SnapTrade broker">Paper and live trading</a>
+          <a href="/guide/product/infrastructure-and-security">Infrastructure and access</a>
+        </div>
+        <div>
+          <h3>Python engine</h3>
+          <a href="/language/introduction/engine-overview">Engine overview</a>
+          <a href="/language/introduction/install-and-run" data-keywords="CLI pip ziplime run_simulation">Install and run</a>
+          <a href="/language/strategy-language/algorithm-file">Algorithm lifecycle</a>
+          <a href="/language/strategy-language/context-api#available-methods">Context methods</a>
+          <a href="/language/strategy-language/scheduling-and-controls">Scheduling and controls</a>
+          <a href="/language/introduction/local-mcp" data-keywords="Claude Code Codex Cursor stdio">Local MCP server</a>
+          <a href="/language/introduction/under-the-hood">Engine internals</a>
+        </div>
+        <div>
+          <h3>Data and signals</h3>
+          <a href="/language/strategy-language/market-data">Current prices and history</a>
+          <a href="/language/writing-strategies/timeframes-and-history">Data sources and timeframes</a>
+          <a href="/language/strategy-language/venues-and-calendars">Trading calendars</a>
+          <a href="/language/strategy-language/futures-options-bonds">Futures, options, and bonds</a>
+          <a href="/language/strategy-language/point-in-time-datasets" data-keywords="fundamentals hugging face insider congress">Point-in-time datasets</a>
+          <a href="/language/strategy-language/pipelines">Factors and pipelines</a>
+          <a href="/language/strategy-language/vectorized-signals">Vectorized signals</a>
+        </div>
+        <div>
+          <h3>Orders and positions</h3>
+          <a href="/language/strategy-language/orders">Order types and fill timing</a>
+          <a href="/language/strategy-language/orders#rebalance-a-book">Rebalance a portfolio</a>
+          <a href="/language/strategy-language/portfolio-and-recording">Positions and metrics</a>
+          <a href="/language/writing-strategies/costs-and-commissions">Commissions and slippage</a>
+          <a href="/language/strategy-language/scheduling-and-controls#trading-controls">Position and order limits</a>
+          <a href="/language/writing-strategies/live-trading">Lime Trader SDK</a>
+          <a href="/language/limitations/not-for-hft">Execution limits and HFT</a>
+        </div>
+        <div>
+          <h3>Strategy migration</h3>
+          <a href="/language/writing-strategies/three-levels">Import a strategy</a>
+          <a href="/language/migrating/from-tradingview">TradingView and Pine Script</a>
+          <a href="/language/migrating/from-quantconnect">QuantConnect and Lean</a>
+          <a href="/language/migrating/from-zipline-quantopian">Zipline and Quantopian</a>
+          <a href="/language/strategy-language/zipline-migration">Classic Zipline API changes</a>
+          <a href="/language/migrating/from-metatrader">MetaTrader</a>
+          <a href="/language/migrating/from-quik">Quik and Lua</a>
+        </div>
+        <div>
+          <h3>Help and resources</h3>
+          <a href="/guide/mcp/usage" data-keywords="backtesting AI assistant chat quick full get_account_limits check_strategy_code run_backtest screen_market compare_backtests list_strategies">MCP prompts and backtests</a>
+          <a href="/language/writing-strategies/troubleshooting">Troubleshoot a backtest</a>
+          <a href="/guide/resources/faq" data-keywords="FAQ">Frequently asked questions</a>
+          <a href="/guide/product/engine-and-technology">How backtests work</a>
+          <a href="/guide/product/how-we-are-different">Compare Ziplime and Lime APIs</a>
+          <a href="/guide/resources/glossary">Glossary</a>
+          <a href="/guide/plans/pricing-and-registration">Plans and limits</a>
+          <a href="/language/introduction/whats-new">Engine release notes</a>
+        </div>
+      </div>
+    </section>
+    <div className="zl-end">
+      <a href="https://ziplime.limex.com/home">Ziplime by Limex ↗</a>
+      <a href="https://github.com/Limex-com/ziplime">GitHub ↗</a>
+      <a href="mailto:varbuzov@limex.com">Contact support ↗</a>
+    </div>
+  </div>
+</div>

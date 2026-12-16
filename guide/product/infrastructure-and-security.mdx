@@ -1,32 +1,17 @@
 ---
-title: "Infrastructure & Security"
-description: "Data sourcing, cloud compute, and security principles"
+title: "Infrastructure and account access"
+sidebarTitle: "Infrastructure and access"
+description: "Understand where code runs and what to check before sharing a strategy or connecting a broker."
 ---
 
-All market data comes from **MarketData.TA**, Ziplime's internal data service. Having a proprietary source keeps data quality and consistency under control.
+## Web workspace
 
-## Core principles
+The [hosted platform](https://ziplime.limex.com/home) runs simulations in the cloud and stores the results with your strategy. You can close the browser and return to a saved run. Check the active Limex account before sharing a strategy or report.
 
-<CardGroup cols={2}>
-  <Card title="Nothing to set up" icon="plug">
-    Required libraries and data are already connected. There's nothing to install, no quotes to source, no environment to assemble.
-  </Card>
+## Broker connections
 
-  <Card title="Cloud compute" icon="cloud">
-    Backtests run on Ziplime's servers, so no powerful hardware is required on your end.
-  </Card>
+A backtest uses simulated capital. Only connect a broker when you intend to enable [live trading](/guide/platform/real-trading). Review the selected account and permissions on the broker's authorization screen. Keep credentials out of prompts, strategy code, and support messages.
 
-  <Card title="Serverless architecture" icon="layer-group">
-    Infrastructure scales automatically with load, with no idle servers to manage.
-  </Card>
+## Local development
 
-  <Card title="Data stays in-perimeter" icon="shield">
-    Results and data are stored inside the company's own environment — an important point for security-conscious users.
-  </Card>
-</CardGroup>
-
-Because the platform is serverless, cost scales with actual resource usage, which keeps the underlying economics predictable.
-
-## Trade attribution
-
-For broker-side visibility, trades placed through Ziplime via Lime Trader (REST API) carry a tag identifying them as originating from Ziplime. This makes it possible to measure the product's real contribution to trading activity.
+The [local MCP server](/language/introduction/local-mcp) runs Python code on your machine with your permissions. Review generated code before running it. See the engine's [security notes](https://github.com/Limex-com/ziplime/blob/master/SECURITY.md) for details.

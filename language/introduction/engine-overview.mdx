@@ -3,7 +3,7 @@ title: "Engine Overview"
 description: "The open-source backtesting engine behind Ziplime strategies"
 ---
 
-Ziplime is an open-source Python backtesting engine: [github.com/Limex-com/ziplime](https://github.com/Limex-com/ziplime). This section documents the engine as you install and run it yourself — current version **2.11.0**.
+Ziplime is an open-source Python backtesting engine: [github.com/Limex-com/ziplime](https://github.com/Limex-com/ziplime). This section covers the engine you install and run locally. The [AAPL example](/language/strategy-language/first-strategy) was tested with [Ziplime 2.12.0](https://pypi.org/project/ziplime/2.12.0/).
 
 Ziplime started as a fork of **Zipline**, the engine behind Quantopian, and keeps its programming model: `initialize`, `handle_data`, `context`, `data`, `order_target_percent`. Most of the engine underneath has since been rewritten: Polars instead of pandas in the data layer, asyncio end to end, and Python 3.12+.
 
@@ -49,6 +49,6 @@ The engine is built to catch what a hand-written or AI-written strategy gets wro
   </Card>
 
   <Card title="What's new" href="/language/introduction/whats-new">
-    Changes in 2.10.3 and 2.11.0, and how to upgrade.
+    Release highlights, parameter sweeps, and upgrade notes.
   </Card>
 </CardGroup>

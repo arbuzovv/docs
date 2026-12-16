@@ -1,154 +1,172 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
-  "name": "ZIPLIME",
+  "name": "Ziplime",
+  "description": "Build and test strategies for US stocks and ETFs. Follow a first backtest in the Ziplime web app, explore the Python API, and verify signals and fills.",
   "colors": {
-    "primary": "#CEFC31",
-    "light": "#CEFC31",
-    "dark": "#A6D91C"
+    "primary": "#487904",
+    "light": "#ACF458",
+    "dark": "#487904"
   },
-  "favicon": "/favicon.png",
+  "logo": "/ziplime.svg",
+  "favicon": "/favicon.svg",
   "navigation": {
-    "tabs": [
+    "groups": [
       {
-        "tab": "ZipLime Guide",
-        "groups": [
+        "group": "Get started",
+        "pages": [
+          "index",
+          "guide/getting-started/overview",
+          "guide/getting-started/how-it-works",
+          "guide/getting-started/results",
+          "guide/getting-started/registration"
+        ]
+      },
+      {
+        "group": "Web platform",
+        "pages": [
+          "guide/platform/three-levels",
+          "guide/platform/ai-agent-team",
+          "guide/platform/product-features",
+          "guide/platform/real-trading",
           {
-            "group": "Get Started",
+            "group": "Platform details",
+            "root": "guide/product/two-environments",
             "pages": [
-              "guide/getting-started/overview",
-              "guide/getting-started/how-it-works",
-              "guide/getting-started/registration"
-            ]
-          },
-          {
-            "group": "Platform",
-            "pages": [
-              "guide/platform/ai-agent-team",
-              "guide/platform/three-levels",
-              "guide/platform/product-features",
-              "guide/platform/real-trading"
-            ]
-          },
-          {
-            "group": "Product",
-            "pages": [
-              "guide/product/two-environments",
               "guide/product/engine-and-technology",
               "guide/product/infrastructure-and-security",
-              "guide/product/how-we-are-different"
+              "guide/product/how-we-are-different",
+              "language/limitations/not-for-hft"
             ]
           },
+          "guide/plans/pricing-and-registration"
+        ]
+      },
+      {
+        "group": "Ziplime MCP",
+        "pages": [
+          "guide/mcp/connect",
+          "guide/mcp/usage",
+          "language/introduction/local-mcp"
+        ]
+      },
+      {
+        "group": "Python engine",
+        "pages": [
+          "language/introduction/engine-overview",
+          "language/introduction/install-and-run",
+          "language/strategy-language/first-strategy",
+          "language/writing-strategies/troubleshooting",
           {
-            "group": "Plans & Events",
+            "group": "Engine details",
+            "root": "language/introduction/under-the-hood",
             "pages": [
-              "guide/plans/pricing-and-registration"
-            ]
-          },
-          {
-            "group": "Resources",
-            "pages": [
-              "guide/resources/faq",
-              "guide/resources/glossary"
+              "language/writing-strategies/live-trading",
+              "language/introduction/whats-new"
             ]
           }
         ]
       },
       {
-        "tab": "Backtesting Language",
-        "groups": [
+        "group": "Python API",
+        "pages": [
+          "language/strategy-language/overview",
+          "language/strategy-language/algorithm-file",
+          "language/strategy-language/context-api",
           {
-            "group": "Introduction",
+            "group": "Market data",
+            "root": "language/strategy-language/market-data",
             "pages": [
-              "language/introduction/engine-overview",
-              "language/introduction/install-and-run",
-              "language/introduction/local-mcp",
-              "language/introduction/under-the-hood",
-              "language/introduction/whats-new"
-            ]
-          },
-          {
-            "group": "Writing Strategies",
-            "pages": [
-              "language/writing-strategies/three-levels",
               "language/writing-strategies/timeframes-and-history",
-              "language/writing-strategies/costs-and-commissions",
-              "language/writing-strategies/live-trading"
-            ]
-          },
-          {
-            "group": "Strategy Language",
-            "pages": [
-              "language/strategy-language/overview",
-              "language/strategy-language/algorithm-file",
-              "language/strategy-language/context-api",
-              "language/strategy-language/market-data",
-              "language/strategy-language/orders",
-              "language/strategy-language/portfolio-and-recording",
-              "language/strategy-language/scheduling-and-controls",
-              "language/strategy-language/futures-options-bonds",
-              "language/strategy-language/point-in-time-datasets",
-              "language/strategy-language/vectorized-signals",
               "language/strategy-language/venues-and-calendars",
-              "language/strategy-language/pipelines",
-              "language/strategy-language/zipline-migration"
+              "language/strategy-language/point-in-time-datasets"
             ]
           },
+          "language/strategy-language/orders",
+          "language/strategy-language/portfolio-and-recording",
+          "language/writing-strategies/costs-and-commissions",
+          "language/strategy-language/scheduling-and-controls",
+          "language/strategy-language/vectorized-signals",
+          "language/strategy-language/pipelines",
+          "language/strategy-language/futures-options-bonds"
+        ]
+      },
+      {
+        "group": "Resources",
+        "pages": [
           {
-            "group": "Migrating to Ziplime",
+            "group": "Import a strategy",
+            "root": "language/writing-strategies/three-levels",
             "pages": [
-              "language/migrating/from-metatrader",
-              "language/migrating/from-quik",
               "language/migrating/from-tradingview",
               "language/migrating/from-quantconnect",
-              "language/migrating/from-zipline-quantopian"
+              "language/migrating/from-zipline-quantopian",
+              "language/strategy-language/zipline-migration",
+              "language/migrating/from-metatrader",
+              "language/migrating/from-quik"
             ]
           },
-          {
-            "group": "Limitations",
-            "pages": [
-              "language/limitations/not-for-hft"
-            ]
-          }
+          "guide/resources/glossary",
+          "guide/resources/faq"
         ]
       }
-    ],
-  "global": {
-      "anchors": [
-      ]
-    }
+    ]
   },
   "navbar": {
     "links": [
       {
+        "label": "Backtesting",
+        "href": "https://ziplime.limex.com/strategies/backtest"
+      },
+      {
+        "label": "Strategies",
+        "href": "https://ziplime.limex.com/strategies"
+      },
+      {
+        "label": "Docs",
+        "href": "/"
+      },
+      {
+        "label": "GitHub",
+        "icon": "github",
+        "href": "https://github.com/Limex-com/ziplime"
+      },
+      {
         "label": "Support",
+        "icon": "headset",
         "href": "mailto:varbuzov@limex.com"
       }
-    ],
-    "primary": {
-      "type": "button",
-      "label": "Platform",
-      "href": "https://ziplime.limex.com"
-    }
+    ]
   },
   "footer": {
     "socials": {
       "x": "https://x.com/limex",
-      "github": "https://github.com/limex",
+      "github": "https://github.com/Limex-com/ziplime",
       "linkedin": "https://linkedin.com/company/limex"
     }
   },
   "background": {
-    "decoration": "grid",
     "color": {
       "light": "#FFFFFF",
-      "dark": "#0A0A0A"
+      "dark": "#0B0A10"
     }
   },
   "fonts": {
-    "family": "Archivo"
+    "family": "Inter"
   },
   "appearance": {
     "default": "dark"
+  },
+  "search": {
+    "prompt": "Search docs"
+  },
+  "contextual": {
+    "options": [
+      "copy",
+      "view",
+      "chatgpt",
+      "claude"
+    ],
+    "display": "toc"
   }
 }

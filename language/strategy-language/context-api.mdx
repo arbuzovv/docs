@@ -42,7 +42,7 @@ The members of a named universe as tradeable listings, ordered by symbol.
 
 ```python
 universe = await context.universe_symbols("Q500US")
-moex = await context.universe_symbols("IMOEX@MISX")
+all_members = await context.universe_symbols("Q500US", tradeable=False)
 ```
 
 - `dt` defaults to the current session, so calling it at every rebalance follows the composition as it changes rather than freezing the one you read in `initialize`.

@@ -1,50 +1,42 @@
 ---
-title: "Overview"
-description: "What Ziplime is and who it's for"
+title: "What is Ziplime?"
+sidebarTitle: "Overview"
+description: "Choose where to build a strategy, what data to use, and how to check the result."
 ---
 
-Ziplime is an AI-powered algorithmic trading platform. It lets everyday investors design a trading strategy, test it against historical data, understand the results, and launch it on a real account — without needing to be a professional programmer.
-
-The core idea behind Ziplime is **democratizing algorithmic trading**. Capabilities that used to be reserved for hedge funds and quant teams with large budgets are now available to retail investors.
-
-In one sentence: **describe a trading idea in plain language, and a team of AI agents turns it into a working strategy, backtests it, and helps you launch it in live trading.**
-
-## The problem we solve
-
-Algorithmic trading has historically been out of reach for most people for three reasons:
-
-<CardGroup cols={3}>
-  <Card title="Programming skills" icon="code">
-    Strategies are written in code, and the barrier to entry is high.
-  </Card>
-
-  <Card title="Quality data" icon="database">
-    Historical, fundamental, and alternative data are expensive and scattered across sources.
-  </Card>
-
-  <Card title="Infrastructure" icon="server">
-    Backtesting, live execution, and monitoring are a substantial engineering task on their own.
-  </Card>
-</CardGroup>
-
-Ziplime removes all three barriers: AI writes and fixes code on the user's behalf, market data is already connected inside the platform, and all infrastructure runs in the cloud with nothing to configure.
-
-## Product link
-
-[ziplime.limex.com](http://ziplime.limex.com)
-
-<Note>
-  Ziplime is currently in beta and under active development. Specific pricing has not been published yet.
-</Note>
-
-## Where to go next
+Ziplime lets you test trading rules against historical data. A **backtest** simulates the orders, fills, and portfolio changes those rules would have produced. You can inspect the Python behind each decision.
 
 <CardGroup cols={2}>
-  <Card title="How It Works" icon="route" href="/guide/getting-started/how-it-works">
-    Follow the user journey from idea to live trading.
+  <Card title="Use the web app" icon="message" href="/guide/getting-started/how-it-works">
+    Start with a sentence in AI-chat. Test a US stock or ETF with the market data already available in the editor.
   </Card>
-
-  <Card title="AI Agent Team" icon="users" href="/guide/platform/ai-agent-team">
-    Meet the team of AI agents that builds your strategy.
+  <Card title="Run Python locally" icon="terminal" href="/language/strategy-language/first-strategy">
+    Install the open-source engine. Load daily bars, run a Python file, and save a report as CSV.
   </Card>
 </CardGroup>
+
+## Follow one rule through a backtest
+
+Suppose you want AAPL to account for 25% of a simulated portfolio when its closing price is above the average of the previous 20 closes. Otherwise, the target is zero.
+
+| Stage | What to check |
+| --- | --- |
+| Price data | Are there 20 earlier trading sessions? Is today's close available? |
+| Signal | Compare today's close with the average of those 20 earlier closes. |
+| Order | Compare the current position with the target. An existing position can reduce the order size. |
+| Fill | Check when the order executed, at what price, and for how many shares. |
+| Portfolio | Check the new share count and cash balance after costs. |
+
+[Explore the sample chart](/) or [walk through the report](/guide/getting-started/results).
+
+## Choose an environment
+
+| | Web app | Local engine |
+| --- | --- | --- |
+| Start | [Sign in with Limex](/guide/getting-started/registration) | [Install Python and Ziplime](/language/introduction/install-and-run) |
+| Data | US stocks and ETFs in the editor | [Data bundles and custom sources](/language/writing-strategies/timeframes-and-history) |
+| Strategy | Chat, blocks, or the hosted Python editor | Python module with imports, hooks, and configuration |
+| Output | Saved runs, charts, and tables | Performance table, recorded fields, and files |
+| AI tools | [Built-in agents](/guide/platform/ai-agent-team) or [hosted MCP](/guide/mcp/connect) | [Local MCP server](/language/introduction/local-mcp) |
+
+A backtest uses simulated money. [Paper and live trading](/guide/platform/real-trading) are separate steps. Historical results cannot predict future returns.

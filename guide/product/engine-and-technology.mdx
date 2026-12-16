@@ -1,22 +1,19 @@
 ---
-title: "Engine & Technology"
-description: "What powers Ziplime's backtests"
+title: "How the engine runs a strategy"
+sidebarTitle: "Backtesting engine"
+description: "Follow the simulation clock from market data to the final performance table."
 ---
 
-Strategy backtesting is built on **Zipline**, the engine that once powered the well-known Quantopian platform. The engine is open source, and its code is maintained by the Ziplime team: [github.com/Limex-com/ziplime](https://github.com/Limex-com/ziplime). That gives it a track record most retail tools don't have — a technology that's been battle-tested over time, with the source available to inspect.
+Ziplime builds on Zipline, the Python engine originally used by Quantopian. The [open-source project](https://github.com/Limex-com/ziplime) uses asynchronous Python for data and order calls, Polars for tabular data, and Rust for selected computations.
 
-## Beyond the standard engine
+## What happens on a bar
 
-On top of classic daily and minute-bar backtesting, the platform works with **fundamental data** (financial statements, multiples) and **alternative data** — a depth of analysis most retail tools don't offer.
+1. The simulation clock reaches a trading session or intraday timestamp.
+2. The strategy reads the current bar and earlier observations. [Point-in-time datasets](/language/strategy-language/point-in-time-datasets) use publication dates to determine what was available.
+3. The strategy compares its signal with the current position and can submit an order.
+4. The simulation applies the configured [fill rules](/language/strategy-language/orders#fill-timing) and [cost models](/language/writing-strategies/costs-and-commissions).
+5. The performance table stores portfolio values and any [recorded metrics](/language/strategy-language/portfolio-and-recording#recording-custom-metrics).
 
-## Technical improvements
+## Reproduce a decision
 
-The engine has been reworked for Ziplime's needs. Key functions are asynchronous, so a strategy behaves the same way on historical data as it does in live trading. Calculations are accelerated with the **Polars** library, and select components are implemented in **Rust**.
-
-## Working with strategies
-
-Each strategy's parameters can be pulled out and adjusted independently of its logic, which makes optimization easier. Strategy code is stored with full version history, so you can always see what changed and when — a strategy is an evolving project, not a one-off result.
-
-The platform doesn't restrict the type of strategy you can build — portfolio, pairs, momentum, or anything else.
-
-See [Engine Overview](/language/introduction/engine-overview) in the Backtesting Language section for more technical detail.
+Keep the strategy version, dates, data source, and execution settings with the result. To see the inputs behind an order, try the [moving average example](/language/strategy-language/first-strategy).

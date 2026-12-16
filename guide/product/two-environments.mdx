@@ -1,8 +1,18 @@
 ---
-title: "Environment & Infrastructure"
-description: "What runs Ziplime's US environment"
+title: "US market data and execution"
+sidebarTitle: "Platform details"
+description: "Where the web app runs, which instruments to use, and how the local engine differs."
 ---
 
-Ziplime runs on **AWS infrastructure**. Supported instruments are **ETFs and stocks**, with historical data going back to 2005 and a 15-minute market data delay.
+The [US web app](https://ziplime.limex.com/home) runs backtests in the cloud on AWS. Use US stocks and ETFs for the examples in this guide. The editor provides market data and saves the strategy and its runs.
 
-Live trading connects to the broker **Lime Trading** ([lime.co](https://lime.co)) through **Lime Trader (REST API)** — see [Real Trading](/guide/platform/real-trading) for how that connection works.
+## Check coverage
+
+History can extend back to 2005. The first usable bar for a symbol depends on its listing date and data coverage. Check the timestamp and any delay on the selected feed, especially for intraday work. A one-minute bar interval describes how prices are grouped.
+
+For a moving average, make sure there are enough completed sessions before the first decision. For filings and fundamentals, check when each observation became public.
+
+## Choose where to run
+
+- **Web app** — use [chat, blocks, and code](/guide/platform/three-levels), then review the [simulated fills](/guide/getting-started/results). See [paper and live trading](/guide/platform/real-trading) for broker connections.
+- **Local engine** — select your own [data source and bundle](/language/writing-strategies/timeframes-and-history). The local Python API also covers [futures, options, and bonds](/language/strategy-language/futures-options-bonds). A local data source or asset class may be unavailable in the web app.
